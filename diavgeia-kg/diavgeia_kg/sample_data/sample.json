@@ -1,0 +1,1845 @@
+{
+ "_note": "SYNTHETIC sample data for demos and tests. All names, ΑΔΑ and ΑΦΜ are fictional.",
+ "organizations": [
+  {
+   "uid": "99990001",
+   "label": "ΔΗΜΟΣ ΔΟΚΙΜΟΥΠΟΛΗΣ",
+   "abbreviation": "Δ.ΔΟΚ",
+   "category": "MUNICIPALITY",
+   "status": "active",
+   "vatNumber": "000090013",
+   "latinName": "MUNICIPALITY OF DOKIMOUPOLI"
+  },
+  {
+   "uid": "99990002",
+   "label": "ΓΕΝΙΚΟ ΝΟΣΟΚΟΜΕΙΟ ΔΟΚΙΜΟΥΠΟΛΗΣ",
+   "abbreviation": "ΓΝΔ",
+   "category": "HOSPITAL",
+   "status": "active",
+   "vatNumber": "000090025",
+   "supervisorId": "99990003"
+  },
+  {
+   "uid": "99990003",
+   "label": "ΠΕΡΙΦΕΡΕΙΑ ΥΠΟΔΕΙΓΜΑΤΟΣ",
+   "abbreviation": "ΠΥ",
+   "category": "REGION",
+   "status": "active",
+   "vatNumber": "000090037"
+  }
+ ],
+ "signers": {
+  "99990001": [
+   {
+    "uid": "S1",
+    "firstName": "Ιωάννης",
+    "lastName": "Παραδειγματόπουλος",
+    "active": true
+   },
+   {
+    "uid": "S2",
+    "firstName": "Μαρία",
+    "lastName": "Υποθετική",
+    "active": true
+   }
+  ],
+  "99990002": [
+   {
+    "uid": "S3",
+    "firstName": "Γεώργιος",
+    "lastName": "Δοκιμαστής",
+    "active": true
+   }
+  ],
+  "99990003": [
+   {
+    "uid": "S4",
+    "firstName": "Ελένη",
+    "lastName": "Πλασματική",
+    "active": true
+   }
+  ]
+ },
+ "units": {
+  "99990001": [
+   {
+    "uid": "U1",
+    "label": "ΔΙΕΥΘΥΝΣΗ ΤΕΧΝΙΚΩΝ ΥΠΗΡΕΣΙΩΝ",
+    "active": true
+   }
+  ],
+  "99990002": [
+   {
+    "uid": "U2",
+    "label": "ΤΜΗΜΑ ΠΡΟΜΗΘΕΙΩΝ",
+    "active": true
+   }
+  ],
+  "99990003": [
+   {
+    "uid": "U3",
+    "label": "ΔΙΕΥΘΥΝΣΗ ΑΝΑΠΤΥΞΗΣ",
+    "active": true
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "ada": "ΣΝΘ0001ΔΚΜ-Β1Ψ",
+   "protocolNumber": "5405/2024",
+   "subject": "Συντήρηση οδικού δικτύου - τμήμα 1",
+   "issueDate": 1709546400000,
+   "publishTimestamp": 1709550000000,
+   "submissionTimestamp": 1709550000000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S1"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 35900,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010017",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΔΟΚΙΜΑΣΤΙΚΗ ΚΑΤΑΣΚΕΥΑΣΤΙΚΗ Α.Ε."
+     }
+    ],
+    "cpv": [
+     "45000000-7"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0001δκμ-β1ψ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0001ΔΚΜ-Β1Ψ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0001ΔΚΜ-Β1Ψ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0002ΔΚΜ-Γ2Ω",
+   "protocolNumber": "2571/2024",
+   "subject": "Συντήρηση οδικού δικτύου - τμήμα 2",
+   "issueDate": 1711360800000,
+   "publishTimestamp": 1711364400000,
+   "submissionTimestamp": 1711364400000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S1"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 36400,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": null,
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "Δοκιμαστική Κατασκευαστική ΑΕ"
+     }
+    ],
+    "cpv": [
+     "45000000-7"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0002δκμ-γ2ω-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0002ΔΚΜ-Γ2Ω",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0002ΔΚΜ-Γ2Ω",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0003ΔΚΜ-Δ3Χ",
+   "protocolNumber": "6568/2024",
+   "subject": "Συντήρηση οδικού δικτύου - τμήμα 3",
+   "issueDate": 1713175200000,
+   "publishTimestamp": 1713178800000,
+   "submissionTimestamp": 1713178800000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S1"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 34800,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010010",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΔΟΚΙΜΑΣΤΙΚΗ ΚΑΤΑΣΚΕΥΑΣΤΙΚΗ ΑΝΩΝΥΜΗ ΕΤΑΙΡΕΙΑ"
+     }
+    ],
+    "cpv": [
+     "45000000-7"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0003δκμ-δ3χ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0003ΔΚΜ-Δ3Χ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0003ΔΚΜ-Δ3Χ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0004ΔΚΜ-Ε4Ψ",
+   "protocolNumber": "891/2024",
+   "subject": "Συντήρηση οδικού δικτύου - τμήμα 4",
+   "issueDate": 1714989600000,
+   "publishTimestamp": 1714993200000,
+   "submissionTimestamp": 1714993200000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S1"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 36900,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": null,
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "DOKIMASTIKI KATASKEVASTIKI S.A."
+     }
+    ],
+    "cpv": [
+     "45000000-7"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0004δκμ-ε4ψ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0004ΔΚΜ-Ε4Ψ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0004ΔΚΜ-Ε4Ψ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0005ΔΚΜ-Ζ5Ω",
+   "protocolNumber": "1286/2024",
+   "subject": "Εργασίες ασφαλτόστρωσης",
+   "issueDate": 1725271200000,
+   "publishTimestamp": 1725274800000,
+   "submissionTimestamp": 1725274800000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S1"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 36100,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010017",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΔΟΚΙΜΑΣΤΙΚΗ ΚΑΤΑΣΚΕΥΑΣΤΙΚΗ Α.Ε."
+     }
+    ],
+    "cpv": [
+     "45000000-7"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0005δκμ-ζ5ω-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0005ΔΚΜ-Ζ5Ω",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0005ΔΚΜ-Ζ5Ω",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0006ΔΚΜ-Α6Χ",
+   "protocolNumber": "8879/2024",
+   "subject": "Πληρωμή εργασιών ασφαλτόστρωσης",
+   "issueDate": 1728727200000,
+   "publishTimestamp": 1728730800000,
+   "submissionTimestamp": 1728730800000,
+   "decisionTypeId": "Β.2.2",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S2"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "financialYear": 2024,
+    "sponsor": [
+     {
+      "sponsorAFMName": {
+       "afm": "000010017",
+       "afmType": "EL",
+       "afmCountry": "EL",
+       "name": "ΔΟΚΙΜΑΣΤΙΚΗ ΚΑΤΑΣΚΕΥΑΣΤΙΚΗ Α.Ε."
+      },
+      "expenseAmount": {
+       "amount": 90250.0,
+       "currency": "EUR"
+      },
+      "cpv": [
+       "45000000-7"
+      ]
+     }
+    ],
+    "relatedDecisions": [
+     {
+      "relatedDecisionsADA": "ΣΝΘ0005ΔΚΜ-Ζ5Ω"
+     }
+    ]
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0006δκμ-α6χ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0006ΔΚΜ-Α6Χ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0006ΔΚΜ-Α6Χ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0007ΔΚΜ-Β7Ψ",
+   "protocolNumber": "1642/2024",
+   "subject": "Εργασίες ασφαλτόστρωσης",
+   "issueDate": 1727776800000,
+   "publishTimestamp": 1727780400000,
+   "submissionTimestamp": 1727780400000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S1"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 35500,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010017",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΔΟΚΙΜΑΣΤΙΚΗ ΚΑΤΑΣΚΕΥΑΣΤΙΚΗ Α.Ε."
+     }
+    ],
+    "cpv": [
+     "45000000-7"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0007δκμ-β7ψ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0007ΔΚΜ-Β7Ψ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0007ΔΚΜ-Β7Ψ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0008ΔΚΜ-Γ8Ω",
+   "protocolNumber": "6091/2024",
+   "subject": "Πληρωμή εργασιών ασφαλτόστρωσης",
+   "issueDate": 1731232800000,
+   "publishTimestamp": 1731236400000,
+   "submissionTimestamp": 1731236400000,
+   "decisionTypeId": "Β.2.2",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S2"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "financialYear": 2024,
+    "sponsor": [
+     {
+      "sponsorAFMName": {
+       "afm": "000010017",
+       "afmType": "EL",
+       "afmCountry": "EL",
+       "name": "ΔΟΚΙΜΑΣΤΙΚΗ ΚΑΤΑΣΚΕΥΑΣΤΙΚΗ Α.Ε."
+      },
+      "expenseAmount": {
+       "amount": 88750.0,
+       "currency": "EUR"
+      },
+      "cpv": [
+       "45000000-7"
+      ]
+     }
+    ],
+    "relatedDecisions": [
+     {
+      "relatedDecisionsADA": "ΣΝΘ0007ΔΚΜ-Β7Ψ"
+     }
+    ]
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0008δκμ-γ8ω-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0008ΔΚΜ-Γ8Ω",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0008ΔΚΜ-Γ8Ω",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0009ΔΚΜ-Δ9Χ",
+   "protocolNumber": "9648/2024",
+   "subject": "Εργασίες ασφαλτόστρωσης",
+   "issueDate": 1733738400000,
+   "publishTimestamp": 1733742000000,
+   "submissionTimestamp": 1733742000000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S1"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 36800,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010017",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΔΟΚΙΜΑΣΤΙΚΗ ΚΑΤΑΣΚΕΥΑΣΤΙΚΗ Α.Ε."
+     }
+    ],
+    "cpv": [
+     "45000000-7"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0009δκμ-δ9χ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0009ΔΚΜ-Δ9Χ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0009ΔΚΜ-Δ9Χ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0010ΔΚΜ-Ε0Ψ",
+   "protocolNumber": "1050/2025",
+   "subject": "Πληρωμή εργασιών ασφαλτόστρωσης",
+   "issueDate": 1737194400000,
+   "publishTimestamp": 1737198000000,
+   "submissionTimestamp": 1737198000000,
+   "decisionTypeId": "Β.2.2",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S2"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "financialYear": 2025,
+    "sponsor": [
+     {
+      "sponsorAFMName": {
+       "afm": "000010017",
+       "afmType": "EL",
+       "afmCountry": "EL",
+       "name": "ΔΟΚΙΜΑΣΤΙΚΗ ΚΑΤΑΣΚΕΥΑΣΤΙΚΗ Α.Ε."
+      },
+      "expenseAmount": {
+       "amount": 92000.0,
+       "currency": "EUR"
+      },
+      "cpv": [
+       "45000000-7"
+      ]
+     }
+    ],
+    "relatedDecisions": [
+     {
+      "relatedDecisionsADA": "ΣΝΘ0009ΔΚΜ-Δ9Χ"
+     }
+    ]
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0010δκμ-ε0ψ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0010ΔΚΜ-Ε0Ψ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0010ΔΚΜ-Ε0Ψ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0011ΔΚΜ-Ζ1Ω",
+   "protocolNumber": "8413/2024",
+   "subject": "Εργασίες ασφαλτόστρωσης",
+   "issueDate": 1734516000000,
+   "publishTimestamp": 1734519600000,
+   "submissionTimestamp": 1734519600000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S1"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 120000,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010017",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΔΟΚΙΜΑΣΤΙΚΗ ΚΑΤΑΣΚΕΥΑΣΤΙΚΗ Α.Ε."
+     }
+    ],
+    "cpv": [
+     "45000000-7"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0011δκμ-ζ1ω-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0011ΔΚΜ-Ζ1Ω",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0011ΔΚΜ-Ζ1Ω",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0012ΔΚΜ-Α2Χ",
+   "protocolNumber": "3617/2025",
+   "subject": "Πληρωμή εργασιών ασφαλτόστρωσης",
+   "issueDate": 1737972000000,
+   "publishTimestamp": 1737975600000,
+   "submissionTimestamp": 1737975600000,
+   "decisionTypeId": "Β.2.2",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S2"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "financialYear": 2025,
+    "sponsor": [
+     {
+      "sponsorAFMName": {
+       "afm": "000010017",
+       "afmType": "EL",
+       "afmCountry": "EL",
+       "name": "ΔΟΚΙΜΑΣΤΙΚΗ ΚΑΤΑΣΚΕΥΑΣΤΙΚΗ Α.Ε."
+      },
+      "expenseAmount": {
+       "amount": 300000.0,
+       "currency": "EUR"
+      },
+      "cpv": [
+       "45000000-7"
+      ]
+     }
+    ],
+    "relatedDecisions": [
+     {
+      "relatedDecisionsADA": "ΣΝΘ0011ΔΚΜ-Ζ1Ω"
+     }
+    ]
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0012δκμ-α2χ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0012ΔΚΜ-Α2Χ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0012ΔΚΜ-Α2Χ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0013ΔΚΜ-Β3Ψ",
+   "protocolNumber": "714/2024",
+   "subject": "Παροχή υπηρεσιών",
+   "issueDate": 1706781600000,
+   "publishTimestamp": 1706785200000,
+   "submissionTimestamp": 1706785200000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S2"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 12000,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010054",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΣΕΝΑΡΙΟ ΚΑΘΑΡΙΣΜΟΙ Ο.Ε."
+     }
+    ],
+    "cpv": [
+     "90910000-9"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0013δκμ-β3ψ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0013ΔΚΜ-Β3Ψ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0013ΔΚΜ-Β3Ψ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0014ΔΚΜ-Γ4Ω",
+   "protocolNumber": "1508/2024",
+   "subject": "Παροχή υπηρεσιών",
+   "issueDate": 1717236000000,
+   "publishTimestamp": 1717239600000,
+   "submissionTimestamp": 1717239600000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S2"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 8000,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010029",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΥΠΟΔΕΙΓΜΑ ΠΛΗΡΟΦΟΡΙΚΗ Ε.Π.Ε."
+     }
+    ],
+    "cpv": [
+     "90910000-9"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0014δκμ-γ4ω-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0014ΔΚΜ-Γ4Ω",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0014ΔΚΜ-Γ4Ω",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0015ΔΚΜ-Δ5Χ",
+   "protocolNumber": "7204/2024",
+   "subject": "Παροχή υπηρεσιών",
+   "issueDate": 1719828000000,
+   "publishTimestamp": 1719831600000,
+   "submissionTimestamp": 1719831600000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S2"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 15000,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010066",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΘΕΩΡΙΑ ΕΝΕΡΓΕΙΑΚΗ Α.Ε."
+     }
+    ],
+    "cpv": [
+     "90910000-9"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0015δκμ-δ5χ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0015ΔΚΜ-Δ5Χ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0015ΔΚΜ-Δ5Χ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0016ΔΚΜ-Ε6Ψ",
+   "protocolNumber": "6951/2024",
+   "subject": "Παροχή υπηρεσιών",
+   "issueDate": 1734688800000,
+   "publishTimestamp": 1734692400000,
+   "submissionTimestamp": 1734692400000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S2"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 9000,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010054",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΣΕΝΑΡΙΟ ΚΑΘΑΡΙΣΜΟΙ Ο.Ε."
+     }
+    ],
+    "cpv": [
+     "90910000-9"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0016δκμ-ε6ψ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0016ΔΚΜ-Ε6Ψ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0016ΔΚΜ-Ε6Ψ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0017ΔΚΜ-Ζ7Ω",
+   "protocolNumber": "1244/2024",
+   "subject": "Μελέτη στατικής επάρκειας",
+   "issueDate": 1730800800000,
+   "publishTimestamp": 1730804400000,
+   "submissionTimestamp": 1730804400000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S1"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 6500,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000020011",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΠΑΡΑΔΕΙΓΜΑΤΟΠΟΥΛΟΣ ΙΩΑΝΝΗΣ ΤΟΥ ΚΩΝΣΤΑΝΤΙΝΟΥ"
+     }
+    ],
+    "cpv": [
+     "71300000-1"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0017δκμ-ζ7ω-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0017ΔΚΜ-Ζ7Ω",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0017ΔΚΜ-Ζ7Ω",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0018ΔΚΜ-Α8Χ",
+   "protocolNumber": "4043/2024",
+   "subject": "Νομικές υπηρεσίες",
+   "issueDate": 1722852000000,
+   "publishTimestamp": 1722855600000,
+   "submissionTimestamp": 1722855600000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990001",
+   "unitIds": [
+    "U1"
+   ],
+   "signerIds": [
+    "S2"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 4000,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000020023",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΕΙΚΟΝΙΚΟΥ ΑΝΝΑ"
+     }
+    ],
+    "cpv": [
+     "79100000-5"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0018δκμ-α8χ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0018ΔΚΜ-Α8Χ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0018ΔΚΜ-Α8Χ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0019ΔΚΜ-Β9Ψ",
+   "protocolNumber": "1586/2023",
+   "subject": "Διακήρυξη προμήθειας αναλωσίμων #0",
+   "issueDate": 1702288800000,
+   "publishTimestamp": 1702292400000,
+   "submissionTimestamp": 1702292400000,
+   "decisionTypeId": "Δ.2.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "estimatedAmount": {
+     "amount": 80000,
+     "currency": "EUR"
+    },
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0019δκμ-β9ψ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0019ΔΚΜ-Β9Ψ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0019ΔΚΜ-Β9Ψ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0020ΔΚΜ-Γ0Ω",
+   "protocolNumber": "7055/2024",
+   "subject": "Κατακύρωση προμήθειας αναλωσίμων #0",
+   "issueDate": 1704880800000,
+   "publishTimestamp": 1704884400000,
+   "submissionTimestamp": 1704884400000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 78056,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010042",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΦΑΝΤΑΣΙΑ ΙΑΤΡΙΚΗ Ι.Κ.Ε."
+     }
+    ],
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0020δκμ-γ0ω-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0020ΔΚΜ-Γ0Ω",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0020ΔΚΜ-Γ0Ω",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0021ΔΚΜ-Δ1Χ",
+   "protocolNumber": "1068/2024",
+   "subject": "Διακήρυξη προμήθειας αναλωσίμων #1",
+   "issueDate": 1704967200000,
+   "publishTimestamp": 1704970800000,
+   "submissionTimestamp": 1704970800000,
+   "decisionTypeId": "Δ.2.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "estimatedAmount": {
+     "amount": 80000,
+     "currency": "EUR"
+    },
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0021δκμ-δ1χ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0021ΔΚΜ-Δ1Χ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0021ΔΚΜ-Δ1Χ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0022ΔΚΜ-Ε2Ψ",
+   "protocolNumber": "9364/2024",
+   "subject": "Κατακύρωση προμήθειας αναλωσίμων #1",
+   "issueDate": 1707559200000,
+   "publishTimestamp": 1707562800000,
+   "submissionTimestamp": 1707562800000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 87094,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010030",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΠΛΑΣΜΑ ΙΑΤΡΙΚΑ ΕΙΔΗ Α.Ε."
+     }
+    ],
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0022δκμ-ε2ψ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0022ΔΚΜ-Ε2Ψ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0022ΔΚΜ-Ε2Ψ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0023ΔΚΜ-Ζ3Ω",
+   "protocolNumber": "2128/2024",
+   "subject": "Διακήρυξη προμήθειας αναλωσίμων #2",
+   "issueDate": 1707472800000,
+   "publishTimestamp": 1707476400000,
+   "submissionTimestamp": 1707476400000,
+   "decisionTypeId": "Δ.2.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "estimatedAmount": {
+     "amount": 80000,
+     "currency": "EUR"
+    },
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0023δκμ-ζ3ω-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0023ΔΚΜ-Ζ3Ω",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0023ΔΚΜ-Ζ3Ω",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0024ΔΚΜ-Α4Χ",
+   "protocolNumber": "9651/2024",
+   "subject": "Κατακύρωση προμήθειας αναλωσίμων #2",
+   "issueDate": 1710064800000,
+   "publishTimestamp": 1710068400000,
+   "submissionTimestamp": 1710068400000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 67315,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010030",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΠΛΑΣΜΑ ΙΑΤΡΙΚΑ ΕΙΔΗ Α.Ε."
+     }
+    ],
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0024δκμ-α4χ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0024ΔΚΜ-Α4Χ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0024ΔΚΜ-Α4Χ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0025ΔΚΜ-Β5Ψ",
+   "protocolNumber": "1113/2024",
+   "subject": "Διακήρυξη προμήθειας αναλωσίμων #3",
+   "issueDate": 1710151200000,
+   "publishTimestamp": 1710154800000,
+   "submissionTimestamp": 1710154800000,
+   "decisionTypeId": "Δ.2.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "estimatedAmount": {
+     "amount": 80000,
+     "currency": "EUR"
+    },
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0025δκμ-β5ψ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0025ΔΚΜ-Β5Ψ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0025ΔΚΜ-Β5Ψ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0026ΔΚΜ-Γ6Ω",
+   "protocolNumber": "9693/2024",
+   "subject": "Κατακύρωση προμήθειας αναλωσίμων #3",
+   "issueDate": 1712743200000,
+   "publishTimestamp": 1712746800000,
+   "submissionTimestamp": 1712746800000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 78910,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010042",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΦΑΝΤΑΣΙΑ ΙΑΤΡΙΚΗ Ι.Κ.Ε."
+     }
+    ],
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0026δκμ-γ6ω-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0026ΔΚΜ-Γ6Ω",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0026ΔΚΜ-Γ6Ω",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0027ΔΚΜ-Δ7Χ",
+   "protocolNumber": "6599/2024",
+   "subject": "Διακήρυξη προμήθειας αναλωσίμων #4",
+   "issueDate": 1712743200000,
+   "publishTimestamp": 1712746800000,
+   "submissionTimestamp": 1712746800000,
+   "decisionTypeId": "Δ.2.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "estimatedAmount": {
+     "amount": 80000,
+     "currency": "EUR"
+    },
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0027δκμ-δ7χ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0027ΔΚΜ-Δ7Χ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0027ΔΚΜ-Δ7Χ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0028ΔΚΜ-Ε8Ψ",
+   "protocolNumber": "3722/2024",
+   "subject": "Κατακύρωση προμήθειας αναλωσίμων #4",
+   "issueDate": 1715335200000,
+   "publishTimestamp": 1715338800000,
+   "submissionTimestamp": 1715338800000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 61624,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010030",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΠΛΑΣΜΑ ΙΑΤΡΙΚΑ ΕΙΔΗ Α.Ε."
+     }
+    ],
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0028δκμ-ε8ψ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0028ΔΚΜ-Ε8Ψ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0028ΔΚΜ-Ε8Ψ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0029ΔΚΜ-Ζ9Ω",
+   "protocolNumber": "863/2024",
+   "subject": "Διακήρυξη προμήθειας αναλωσίμων #5",
+   "issueDate": 1715421600000,
+   "publishTimestamp": 1715425200000,
+   "submissionTimestamp": 1715425200000,
+   "decisionTypeId": "Δ.2.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "estimatedAmount": {
+     "amount": 80000,
+     "currency": "EUR"
+    },
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0029δκμ-ζ9ω-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0029ΔΚΜ-Ζ9Ω",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0029ΔΚΜ-Ζ9Ω",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0030ΔΚΜ-Α0Χ",
+   "protocolNumber": "2281/2024",
+   "subject": "Κατακύρωση προμήθειας αναλωσίμων #5",
+   "issueDate": 1718013600000,
+   "publishTimestamp": 1718017200000,
+   "submissionTimestamp": 1718017200000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 78240,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010030",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΠΛΑΣΜΑ ΙΑΤΡΙΚΑ ΕΙΔΗ Α.Ε."
+     }
+    ],
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0030δκμ-α0χ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0030ΔΚΜ-Α0Χ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0030ΔΚΜ-Α0Χ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0031ΔΚΜ-Β1Ψ",
+   "protocolNumber": "4844/2024",
+   "subject": "Διακήρυξη προμήθειας αναλωσίμων #6",
+   "issueDate": 1718013600000,
+   "publishTimestamp": 1718017200000,
+   "submissionTimestamp": 1718017200000,
+   "decisionTypeId": "Δ.2.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "estimatedAmount": {
+     "amount": 80000,
+     "currency": "EUR"
+    },
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0031δκμ-β1ψ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0031ΔΚΜ-Β1Ψ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0031ΔΚΜ-Β1Ψ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0032ΔΚΜ-Γ2Ω",
+   "protocolNumber": "2463/2024",
+   "subject": "Κατακύρωση προμήθειας αναλωσίμων #6",
+   "issueDate": 1720605600000,
+   "publishTimestamp": 1720609200000,
+   "submissionTimestamp": 1720609200000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 73734,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010042",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΦΑΝΤΑΣΙΑ ΙΑΤΡΙΚΗ Ι.Κ.Ε."
+     }
+    ],
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0032δκμ-γ2ω-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0032ΔΚΜ-Γ2Ω",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0032ΔΚΜ-Γ2Ω",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0033ΔΚΜ-Δ3Χ",
+   "protocolNumber": "8958/2024",
+   "subject": "Διακήρυξη προμήθειας αναλωσίμων #7",
+   "issueDate": 1720692000000,
+   "publishTimestamp": 1720695600000,
+   "submissionTimestamp": 1720695600000,
+   "decisionTypeId": "Δ.2.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "estimatedAmount": {
+     "amount": 80000,
+     "currency": "EUR"
+    },
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0033δκμ-δ3χ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0033ΔΚΜ-Δ3Χ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0033ΔΚΜ-Δ3Χ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0034ΔΚΜ-Ε4Ψ",
+   "protocolNumber": "9453/2024",
+   "subject": "Κατακύρωση προμήθειας αναλωσίμων #7",
+   "issueDate": 1723284000000,
+   "publishTimestamp": 1723287600000,
+   "submissionTimestamp": 1723287600000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 63859,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010030",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΠΛΑΣΜΑ ΙΑΤΡΙΚΑ ΕΙΔΗ Α.Ε."
+     }
+    ],
+    "cpv": [
+     "33140000-3"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0034δκμ-ε4ψ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0034ΔΚΜ-Ε4Ψ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0034ΔΚΜ-Ε4Ψ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0035ΔΚΜ-Ζ5Ω",
+   "protocolNumber": "5154/2024",
+   "subject": "Καθαριότητα κτιρίων",
+   "issueDate": 1714903200000,
+   "publishTimestamp": 1714906800000,
+   "submissionTimestamp": 1714906800000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 45000,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010054",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΣΕΝΑΡΙΟ ΚΑΘΑΡΙΣΜΟΙ Ο.Ε."
+     }
+    ],
+    "cpv": [
+     "90910000-9"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0035δκμ-ζ5ω-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0035ΔΚΜ-Ζ5Ω",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0035ΔΚΜ-Ζ5Ω",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0036ΔΚΜ-Α6Χ",
+   "protocolNumber": "9279/2024",
+   "subject": "Υποστήριξη πληροφοριακού συστήματος",
+   "issueDate": 1717668000000,
+   "publishTimestamp": 1717671600000,
+   "submissionTimestamp": 1717671600000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990002",
+   "unitIds": [
+    "U2"
+   ],
+   "signerIds": [
+    "S3"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 22000,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010029",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΥΠΟΔΕΙΓΜΑ ΠΛΗΡΟΦΟΡΙΚΗ Ε.Π.Ε."
+     }
+    ],
+    "cpv": [
+     "72000000-5"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0036δκμ-α6χ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0036ΔΚΜ-Α6Χ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0036ΔΚΜ-Α6Χ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0037ΔΚΜ-Β7Ψ",
+   "protocolNumber": "3061/2024",
+   "subject": "Κατασκευή περιφερειακής οδού",
+   "issueDate": 1711965600000,
+   "publishTimestamp": 1711969200000,
+   "submissionTimestamp": 1711969200000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990003",
+   "unitIds": [
+    "U3"
+   ],
+   "signerIds": [
+    "S4"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 1250000,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010017",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΔΟΚΙΜΑΣΤΙΚΗ ΚΑΤΑΣΚΕΥΑΣΤΙΚΗ Α.Ε."
+     }
+    ],
+    "cpv": [
+     "45000000-7"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0037δκμ-β7ψ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0037ΔΚΜ-Β7Ψ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0037ΔΚΜ-Β7Ψ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0038ΔΚΜ-Γ8Ω",
+   "protocolNumber": "1788/2024",
+   "subject": "Ενεργειακή αναβάθμιση κτιρίων",
+   "issueDate": 1714557600000,
+   "publishTimestamp": 1714561200000,
+   "submissionTimestamp": 1714561200000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990003",
+   "unitIds": [
+    "U3"
+   ],
+   "signerIds": [
+    "S4"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 640000,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010066",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΘΕΩΡΙΑ ΕΝΕΡΓΕΙΑΚΗ Α.Ε."
+     }
+    ],
+    "cpv": [
+     "09330000-1"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0038δκμ-γ8ω-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0038ΔΚΜ-Γ8Ω",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0038ΔΚΜ-Γ8Ω",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0039ΔΚΜ-Δ9Χ",
+   "protocolNumber": "9628/2024",
+   "subject": "Ψηφιακές υπηρεσίες",
+   "issueDate": 1717236000000,
+   "publishTimestamp": 1717239600000,
+   "submissionTimestamp": 1717239600000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990003",
+   "unitIds": [
+    "U3"
+   ],
+   "signerIds": [
+    "S4"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 300000,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010029",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΥΠΟΔΕΙΓΜΑ ΠΛΗΡΟΦΟΡΙΚΗ Ε.Π.Ε."
+     }
+    ],
+    "cpv": [
+     "72000000-5"
+    ],
+    "contestProgressType": "Ανοικτός διαγωνισμός",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0039δκμ-δ9χ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0039ΔΚΜ-Δ9Χ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0039ΔΚΜ-Δ9Χ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0040ΔΚΜ-Ε0Ψ",
+   "protocolNumber": "9458/2024",
+   "subject": "Τεχνικός σύμβουλος",
+   "issueDate": 1719828000000,
+   "publishTimestamp": 1719831600000,
+   "submissionTimestamp": 1719831600000,
+   "decisionTypeId": "Δ.1",
+   "organizationId": "99990003",
+   "unitIds": [
+    "U3"
+   ],
+   "signerIds": [
+    "S4"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "awardAmount": {
+     "amount": 450000,
+     "currency": "EUR"
+    },
+    "person": [
+     {
+      "afm": "000010078",
+      "afmType": "EL",
+      "afmCountry": "EL",
+      "name": "ΝΕΑ ΕΤΑΙΡΕΙΑ ΣΥΜΒΟΥΛΩΝ Ι.Κ.Ε."
+     }
+    ],
+    "cpv": [
+     "71300000-1"
+    ],
+    "contestProgressType": "Απευθείας ανάθεση",
+    "documentType": "ΑΠΟΦΑΣΗ ΑΝΑΘΕΣΗΣ"
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0040δκμ-ε0ψ-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0040ΔΚΜ-Ε0Ψ",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0040ΔΚΜ-Ε0Ψ",
+   "privateData": false,
+   "attachments": []
+  },
+  {
+   "ada": "ΣΝΘ0041ΔΚΜ-Ζ1Ω",
+   "protocolNumber": "3178/2024",
+   "subject": "Πληρωμή 1ου λογαριασμού",
+   "issueDate": 1725184800000,
+   "publishTimestamp": 1725188400000,
+   "submissionTimestamp": 1725188400000,
+   "decisionTypeId": "Β.2.2",
+   "organizationId": "99990003",
+   "unitIds": [
+    "U3"
+   ],
+   "signerIds": [
+    "S4"
+   ],
+   "thematicCategoryIds": [
+    "20"
+   ],
+   "extraFieldValues": {
+    "financialYear": 2024,
+    "sponsor": [
+     {
+      "sponsorAFMName": {
+       "afm": "000010017",
+       "afmType": "EL",
+       "afmCountry": "EL",
+       "name": "ΔΟΚΙΜΑΣΤΙΚΗ ΚΑΤΑΣΚΕΥΑΣΤΙΚΗ Α.Ε."
+      },
+      "expenseAmount": {
+       "amount": 400000,
+       "currency": "EUR"
+      },
+      "cpv": [
+       "45000000-7"
+      ]
+     }
+    ]
+   },
+   "status": "PUBLISHED",
+   "versionId": "σνθ0041δκμ-ζ1ω-v1",
+   "url": "https://example.invalid/decision/ΣΝΘ0041ΔΚΜ-Ζ1Ω",
+   "documentUrl": "https://example.invalid/doc/ΣΝΘ0041ΔΚΜ-Ζ1Ω",
+   "privateData": false,
+   "attachments": []
+  }
+ ]
+}
