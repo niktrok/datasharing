@@ -70,6 +70,10 @@ LEGAL_FORMS: list[tuple[str, str]] = [
     ("ΕΤΕΡΟΡΡΥΘΜΗ ΕΤΑΙΡΕΙΑ", "EE"),
     ("ΚΟΙΝΟΠΡΑΞΙΑ", "JV"),
     ("ΜΟΝΟΠΡΟΣΩΠΗ", "MONO"),
+    ("ΜΟΝΟΠΡΟΣΩΠΙΚΗ", "MONO"),
+    ("ΜΟΝ", "MONO"),
+    ("ΚΑΙ ΣΙΑ", "SIA"),
+    ("ΣΙΑ", "SIA"),
     ("ΑΝΩΝΥΜΗ", "AE"),
     ("ΑΕΒΕ", "AE"),
     ("ΑΒΕΕ", "AE"),
@@ -198,9 +202,15 @@ def name_key(name: str | None) -> str:
     return " ".join(sorted(phonetic_key(core).split()))
 
 
+GROUP_WORDS = {"ΛΟΙΠΟΙ", "ΛΟΙΠΕΣ", "ΥΠΑΛΛΗΛΟΙ", "ΔΙΚΑΙΟΥΧΟΙ", "ΣΥΝΟΔΕΥΤΙΚΗ", "ΚΑΤΑΣΤΑΣΗ"}
+
+
 def classify_name(name: str | None, afm: str | None = None) -> str:
-    """Guess whether a counterparty is a 'company', a 'person' or 'unknown'."""
+    """Guess whether a counterparty is a 'company', a 'person', a 'group'
+    (payroll-style lists such as "X & Λοιποί Μόνιμοι Υπάλληλοι") or 'unknown'."""
     norm = basic_normalize(name)
+    if set(norm.split()) & GROUP_WORDS:
+        return "group"
     core, forms = split_legal_form(norm)
     if forms:
         return "company"

@@ -327,7 +327,7 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("top", help="rankings")
     s.add_argument("what", choices=["contractors", "orgs"])
     s.add_argument("--role", default="award", choices=["award", "payment", "commitment", "approval"])
-    s.add_argument("--kind", choices=["company", "person", "unknown"])
+    s.add_argument("--kind", choices=["company", "person", "group", "unknown"])
     s.add_argument("--org")
     s.add_argument("--limit", type=int, default=25)
     s.set_defaults(fn=cmd_top)

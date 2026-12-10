@@ -154,3 +154,32 @@ def test_client_paginates():
     got = list(client.search(org="1", from_issue_date=dt.date(2024, 1, 1)))
     assert len(got) == 1203 and len(s.calls) == 3
     assert s.calls[0]["from_issue_date"] == "2024-01-01"
+
+
+def test_real_payment_layout_excludes_paying_body():
+    # Shape observed on the live API (values fictional): Β.2.2 carries the
+    # paying body under "org", which must not become a payee.
+    dec = extract({
+        "ada": "9ΑΒΓΔ6Ι-ΧΨΩ", "decisionTypeId": "Β.2.2",
+        "extraFieldValues": {
+            "org": {"afm": "000090013", "afmCountry": "EL", "name": "Δήμος Δοκιμούπολης"},
+            "sponsor": [{"sponsorAFMName": {"afm": "000010017", "afmCountry": "EL", "name": "Α"},
+                         "expenseAmount": {"amount": 70, "currency": "EUR"}, "cpv": None}],
+            "skipVatReason": None, "relatedDecisions": None, "documentType": "ΠΡΑΞΗ",
+        },
+    })
+    assert [p.afm for p in dec.parties] == ["000010017"]
+    nopayee = extract({"ada": "9ΑΒΓΔ6Ι-ΧΨΑ", "decisionTypeId": "Β.2.2", "extraFieldValues": {
+        "org": {"afm": "000090013", "name": "Δήμος"}, "sponsor": None, "skipVatReason": "SKIP_VAT_REASON_1"}})
+    assert nopayee.parties == []
+
+
+def test_short_ada_and_kataκyrosi():
+    dec = extract({"ada": "9ΑΒΓΔ6Ι-ΧΨΩ", "decisionTypeId": "Δ.2.2",
+                   "extraFieldValues": {"person": [{"afm": "000010017", "name": "Α"}],
+                                        "awardAmount": {"amount": 5}, "textRelatedADA": "6ΖΗΘΙ46-ΚΛΜ"}})
+    assert dec.related_adas == ["6ΖΗΘΙ46-ΚΛΜ"] and dec.is_direct is False
+
+
+def test_payroll_group_not_a_person():
+    assert classify_name("ΔΟΚΙΜΟΣ ΓΕΩΡΓΙΟΣ & Λοιποί Μόνιμοι Υπάλληλοι") == "group"

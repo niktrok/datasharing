@@ -104,7 +104,7 @@ Red flags are leads for review, not proof of wrongdoing. Always read the decisio
 
 | flag | logic (defaults in `redflags.Config`) |
 |---|---|
-| `split_purchase` | ≥2 sub-threshold awards from one body to one supplier within 90 days that add up to more than the direct-award threshold |
+| `split_purchase` | ≥2 awards at or below the threshold from one body to one supplier within 90 days that add up to more than the direct-award threshold. Severity is high if the sum is >2× the threshold or two subjects describe the same work |
 | `threshold_bunching` | ≥15% of a body's awards sit within 10% below the threshold |
 | `supplier_concentration` | one supplier gets ≥50% of a body's award value (body total ≥ €100k) |
 | `high_direct_award_share` | ≥70% of award value went to non-competitive procedures (≥10 awards) |
@@ -120,6 +120,26 @@ excluding VAT. Amounts are assumed to include 24% VAT (giving €37,200).
 Change this with `--threshold` and `--net-amounts`.
 
 ## Caveats
+
+Checked against live data (one municipality, all of 2025: 3,518 decisions):
+
+* **Β.1.3 commitments carry no contractor** in the API, only budget lines
+  (ΚΑΕ). They are stored as decisions with amounts but have no party edge.
+* **Δ.1 awards have no procedure field**, so direct vs competitive is
+  inferred from the subject ("Απευθείας ανάθεση…"), which often isn't stated.
+  Δ.2.2 (κατακύρωση) is always treated as competitive. Most Δ.1 rows therefore
+  have `is_direct = NULL`.
+* **Β.2.2 payments include the paying body** under `org`. It is ignored, so a
+  body never shows up as its own payee. About 9% of payments name no payee at all.
+* **Payroll** is filed under one employee's ΑΦΜ ("Χ & Λοιποί Μόνιμοι
+  Υπάλληλοι" = "X and other permanent staff"). Such entities get kind `group`
+  and are not compared with officials' names.
+* **Official ↔ contractor name matches** are mostly overtime, travel or
+  allowance payments to staff. They are only medium/high when the person
+  received an *award*.
+* **`payments_exceed_awards`** stays `low` until at least 2 years of the
+  body's history before the award have been fetched. Otherwise payments on
+  older contracts look like overruns.
 
 * Diavgeia's `extraFieldValues` differ by decision type and over time. The
   extractor walks them generically (any object with an `afm` is a party,

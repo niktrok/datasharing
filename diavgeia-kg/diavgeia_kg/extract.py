@@ -36,7 +36,7 @@ AMOUNT_KEYS = (
     "amountWithKae", "paymentAmount", "contractAmount",
 )
 DECISION_AMOUNT_KEYS = ("awardAmount", "amountWithVAT", "expenseAmount", "estimatedAmount", "contractAmount")
-ADA_RE = re.compile(r"\b[0-9Α-ΩA-Z]{10}-[0-9Α-ΩA-Z]{3}\b")
+ADA_RE = re.compile(r"\b[0-9Α-ΩA-Z]{6,12}-[0-9Α-ΩA-Z]{3}\b")
 CPV_RE = re.compile(r"\b(\d{8})(?:-\d)?\b")
 
 DIRECT_MARKERS = ("ΑΠΕΥΘΕΙΑΣ", "ΧΩΡΙΣ ΔΙΑΓΩΝΙΣΜ", "ΔΙΑΠΡΑΓΜΑΤΕΥΣΗ ΧΩΡΙΣ", "DIRECT")
@@ -139,14 +139,22 @@ def _amount_from(obj: dict) -> tuple[float | None, str | None]:
     return None, None
 
 
-def _walk(node: Any, path: tuple[str, ...] = ()) -> Iterator[tuple[tuple[str, ...], Any]]:
+# Keys that hold the issuing/paying body itself, not a counterparty
+# (e.g. Β.2.2 payments carry {"org": {"afm": <body's own ΑΦΜ>, ...}}).
+PAYER_KEYS = {"org", "organization", "payer"}
+
+
+def _walk(node: Any, path: tuple[str, ...] = (), skip: set[str] | None = None
+          ) -> Iterator[tuple[tuple[str, ...], Any]]:
     yield path, node
     if isinstance(node, dict):
         for k, v in node.items():
-            yield from _walk(v, path + (str(k),))
+            if skip and k in skip:
+                continue
+            yield from _walk(v, path + (str(k),), skip)
     elif isinstance(node, list):
         for v in node:
-            yield from _walk(v, path)
+            yield from _walk(v, path, skip)
 
 
 def _strings(node: Any) -> Iterator[str]:
@@ -159,7 +167,7 @@ def _strings(node: Any) -> Iterator[str]:
 def extract_parties(extra: dict, role: str) -> list[Party]:
     parties: list[Party] = []
     seen: set[int] = set()
-    for _, node in _walk(extra):
+    for _, node in _walk(extra, skip=PAYER_KEYS):
         if not isinstance(node, dict) or id(node) in seen:
             continue
         ident = _party_from(node)
@@ -263,7 +271,9 @@ def extract(decision: dict) -> ExtractedDecision:
         amount=amount,
         currency=currency,
         procedure=procedure,
-        is_direct=is_direct_award(procedure, decision.get("subject")) if role == "award" else None,
+        # Δ.2.2 (κατακύρωση) concludes a tender, so it is competitive by definition
+        is_direct=(False if type_id == "Δ.2.2" else is_direct_award(procedure, decision.get("subject")))
+        if role == "award" else None,
         url=decision.get("url") or decision.get("documentUrl"),
         signer_uids=[str(s) for s in decision.get("signerIds") or []],
         unit_uids=[str(u) for u in decision.get("unitIds") or []],

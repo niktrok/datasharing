@@ -41,6 +41,42 @@ except ImportError:  # pragma: no cover - fallback without the C extension
             a2, b2 = " ".join(sorted(a.split())), " ".join(sorted(b.split()))
             return 100 * difflib.SequenceMatcher(None, a2, b2).ratio()
 
+        @staticmethod
+        def token_set_ratio(a: str, b: str) -> float:
+            sa, sb = set(a.split()), set(b.split())
+            if sa <= sb or sb <= sa:
+                return 100.0
+            return fuzz.token_sort_ratio(a, b)
+
+        @staticmethod
+        def partial_ratio(a: str, b: str) -> float:
+            return 100.0 if a in b else fuzz.token_sort_ratio(a, b)
+
+
+def _acronym(a: str, b: str) -> bool:
+    """True if single-token ``a`` is the initials of ``b`` (ΟΤΕ / ΟΡΓΑΝΙΣΜΟΣ
+    ΤΗΛΕΠΙΚΟΙΝΩΝΙΩΝ ΤΗΣ ΕΛΛΑΔΟΣ)."""
+    from .normalize import basic_normalize, split_legal_form
+    a_core = split_legal_form(basic_normalize(a))[0].replace(" ", "")
+    b_toks = split_legal_form(basic_normalize(b))[0].split()
+    if len(a_core) < 2 or len(b_toks) < 2:
+        return False
+    initials = "".join(t[0] for t in b_toks)
+    content = "".join(t[0] for t in b_toks if len(t) > 3)
+    return a_core in (initials, content) or initials.startswith(a_core) and len(a_core) >= 3
+
+
+def name_similarity(a: str, b: str) -> float:
+    """0-100. Tolerant of abbreviations, subsets and acronyms, used to decide
+    whether two names under one ΑΦΜ are plausibly the same firm."""
+    ka, kb = name_key(a), name_key(b)
+    if not ka or not kb:
+        return 0.0
+    if _acronym(a, b) or _acronym(b, a):
+        return 100.0
+    short, long_ = sorted((ka, kb), key=len)
+    return max(fuzz.token_set_ratio(ka, kb), fuzz.partial_ratio(short, long_) if len(short) >= 4 else 0)
+
 
 def _name_entity_id(key: str) -> str:
     return "name:" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
@@ -142,7 +178,8 @@ def resolve(conn: sqlite3.Connection, fuzzy_threshold: float = 92.0) -> dict[str
         afm = afm_of_entity.get(eid)
         votes = Counter(classify_name(n, afm) for n in names)
         votes.pop("unknown", None)
-        kind = votes.most_common(1)[0][0] if votes else "unknown"
+        # any payroll-style alias makes the whole ΑΦΜ a group of beneficiaries
+        kind = "group" if votes.get("group") else (votes.most_common(1)[0][0] if votes else "unknown")
         kinds[eid] = kind
         entity_rows.append((eid, canonical, afm, kind, len(names), record_counts[eid]))
         alias_rows.extend((eid, n, c) for n, c in names.items())
@@ -159,12 +196,11 @@ def resolve(conn: sqlite3.Connection, fuzzy_threshold: float = 92.0) -> dict[str
     for eid, names in names_by_entity.items():
         if eid.startswith("name:") or len(names) < 2:
             continue
-        keys = [name_key(n) for n in names]
-        worst = min(
-            fuzz.token_sort_ratio(a, b) for i, a in enumerate(keys) for b in keys[i + 1 :]
-        )
+        # an alias conflicts if it resembles none of the other aliases
+        ns = list(names)
+        worst = min(max(name_similarity(a, b) for b in ns if b != a) for a in ns)
         if worst < 60:
-            candidates.add((eid, eid, "afm_name_conflict", worst))
+            candidates.add((eid, eid, "afm_name_conflict", round(worst, 1)))
 
     signer_keys: dict[str, list[str]] = defaultdict(list)
     for s in conn.execute("SELECT uid, person_key FROM signers WHERE person_key != ''"):

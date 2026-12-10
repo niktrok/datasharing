@@ -30,6 +30,7 @@ class Config:
     signer_affinity_share: float = 0.6
     signer_min_awards: int = 5
     payment_overrun_ratio: float = 1.2
+    history_years: int = 2
     large_first_award: float = 200_000.0
     year_end_share: float = 0.3
     year_end_min_awards: int = 20
@@ -73,13 +74,39 @@ def _awards(conn):
     ).fetchall()
 
 
+def _similar_subjects(subjects: list[str | None], cutoff: float = 85.0) -> str | None:
+    """Return one subject if two awards in the list describe the same work."""
+    from rapidfuzz import fuzz
+
+    from .normalize import basic_normalize
+
+    def core(x: str) -> str:
+        toks = [t for t in basic_normalize(x).split() if t not in _BOILERPLATE and len(t) > 2]
+        return " ".join(toks)
+
+    norm = [core(x) for x in subjects if x]
+    for i, a in enumerate(norm):
+        for b in norm[i + 1 :]:
+            if len(a) > 10 and fuzz.token_sort_ratio(a, b) >= cutoff:
+                return a[:80]
+    return None
+
+
+# words that every award subject shares and that say nothing about the work
+_BOILERPLATE = set(
+    "ΑΠΕΥΘΕΙΑΣ ΑΝΑΘΕΣΗ ΑΝΑΘΕΣΗΣ ΤΗΣ ΤΟΥ ΤΩΝ ΤΗΝ ΤΟΝ ΜΕ ΤΙΤΛΟ ΥΠΗΡΕΣΙΑΣ ΥΠΗΡΕΣΙΩΝ ΠΡΟΜΗΘΕΙΑΣ "
+    "ΠΡΟΜΗΘΕΙΑ ΕΡΓΑΣΙΕΣ ΕΡΓΑΣΙΩΝ ΔΑΠΑΝΕΣ ΔΑΠΑΝΗ ΔΙΟΡΓΑΝΩΣΗΣ ΓΙΑ ΚΑΙ ΣΤΟ ΣΤΗΝ ΣΤΑ ΑΠΟ ΔΗΜΟΥ ΔΗΜΟΣ "
+    "ΑΠΟΦΑΣΗ ΕΓΚΡΙΣΗ ΑΝΑΛΗΨΗ ΔΕ".split()
+)
+
+
 # ------------------------------------------------------------- indicators
 def split_purchases(conn, cfg: Config) -> list[Flag]:
     """Several sub-threshold awards from one body to one supplier within a
     short window whose sum exceeds the direct-award threshold."""
     groups = defaultdict(list)
     for r in _awards(conn):
-        if 0 < r["amount"] < cfg.threshold and r["is_direct"] != 0 and _d(r["issue_date"]):
+        if 0 < r["amount"] <= cfg.threshold + 0.01 and r["is_direct"] != 0 and _d(r["issue_date"]):
             groups[(r["org_uid"], r["entity_id"])].append(r)
     flags = []
     for (org, ent), rows in groups.items():
@@ -93,11 +120,14 @@ def split_purchases(conn, cfg: Config) -> list[Flag]:
             window = rows[i : j + 1]
             total = sum(r["amount"] for r in window)
             if len(window) >= 2 and total > cfg.threshold:
+                same_subject = _similar_subjects([r["subject"] for r in window])
                 flags.append(Flag(
-                    "split_purchase", "high" if total > 2 * cfg.threshold else "medium",
+                    "split_purchase",
+                    "high" if total > 2 * cfg.threshold or same_subject else "medium",
                     f"{len(window)} sub-threshold awards in {cfg.split_window_days} days "
                     f"({window[0]['issue_date']}..{window[-1]['issue_date']}) totalling {total:,.0f} "
-                    f"> threshold {cfg.threshold:,.0f}",
+                    f"> threshold {cfg.threshold:,.0f}"
+                    + (f"; near-identical subjects: {same_subject!r}" if same_subject else ""),
                     org_uid=org, entity_id=ent, amount=round(total, 2),
                     adas=[r["ada"] for r in window]))
                 i = j + 1
@@ -115,7 +145,7 @@ def threshold_bunching(conn, cfg: Config) -> list[Flag]:
             continue
         s = per_org[r["org_uid"]]
         s[0] += 1
-        if lo <= r["amount"] < cfg.threshold:
+        if lo <= r["amount"] <= cfg.threshold + 0.01:
             s[1] += 1
             s[2].append(r["ada"])
     # under a smooth distribution, a 10% band just under the threshold would
@@ -201,42 +231,67 @@ def contractor_is_signer(conn, cfg: Config) -> list[Flag]:
     for c in conn.execute("SELECT a, b FROM entity_candidates WHERE reason='contractor_matches_signer'"):
         signer = c["b"].split(":", 1)[1]
         s = conn.execute("SELECT org_uid FROM signers WHERE uid=?", (signer,)).fetchone()
-        own = conn.execute(
-            """SELECT p.ada, COALESCE(p.amount,0) AS amount FROM parties p
-               JOIN decision_signers ds ON ds.ada=p.ada WHERE p.entity_id=? AND ds.signer_uid=?""",
-            (c["a"], signer)).fetchall()
-        same_org = conn.execute(
-            """SELECT p.ada, COALESCE(p.amount,0) AS amount FROM parties p JOIN decisions d ON d.ada=p.ada
-               WHERE p.entity_id=? AND d.org_uid=?""", (c["a"], s["org_uid"] if s else None)).fetchall()
+        org = s["org_uid"] if s else None
+        # awards are contracts; payments to a namesake official are usually
+        # salary, overtime or travel allowances and only worth a low flag
+        recs = conn.execute(
+            """SELECT p.ada, p.role, COALESCE(p.amount,0) AS amount, d.org_uid,
+                      EXISTS(SELECT 1 FROM decision_signers ds WHERE ds.ada=p.ada AND ds.signer_uid=?) AS self_signed
+               FROM parties p JOIN decisions d ON d.ada=p.ada WHERE p.entity_id=?""",
+            (signer, c["a"])).fetchall()
+        awards = [r for r in recs if r["role"] == "award"]
+        own = [r for r in awards if r["self_signed"]]
+        same_org = [r for r in awards if r["org_uid"] == org]
         if own:
-            sev, detail, recs = "high", f"signed {len(own)} decision(s) in favour of a contractor with the same name", own
+            sev, detail, hit = "high", f"signed {len(own)} award(s) to a contractor with the same name", own
         elif same_org:
-            sev, detail, recs = "medium", f"contractor with the same name as an official received {len(same_org)} decision(s) from the official's own body", same_org
+            sev, detail, hit = "medium", f"{len(same_org)} award(s) from the official's own body to a contractor with the same name", same_org
+        elif awards:
+            sev, detail, hit = "low", "contractor with the same name as an official of another body", awards
         else:
-            sev, detail, recs = "low", "contractor has the same name as an official of another body", []
+            sev, detail, hit = "low", "only payments (likely salary/allowances) to a person with an official's name", recs
         flags.append(Flag("contractor_name_matches_official", sev, detail + " (name match only, verify identity)",
-                          org_uid=s["org_uid"] if s else None, entity_id=c["a"], signer_uid=signer,
-                          amount=round(sum(r["amount"] for r in recs), 2) if recs else None,
-                          adas=[r["ada"] for r in recs][:50]))
+                          org_uid=org, entity_id=c["a"], signer_uid=signer,
+                          amount=round(sum(r["amount"] for r in hit), 2) if hit else None,
+                          adas=[r["ada"] for r in hit][:50]))
     return flags
 
 
 def payments_exceed_awards(conn, cfg: Config) -> list[Flag]:
+    """Payments to a supplier exceed its awards from the same body.
+
+    Only payments issued on/after the first award seen are counted, since
+    earlier payments belong to contracts outside the fetched period.  Even
+    so, contracts awarded before the fetched period are invisible, so the
+    flag is only 'medium' when at least ``cfg.history_years`` of the body's
+    decisions precede the first counted award.
+    """
+    coverage = {r["org_uid"]: r["start"] for r in conn.execute(
+        "SELECT org_uid, MIN(issue_date) AS start FROM decisions GROUP BY org_uid")}
     rows = conn.execute(
-        """SELECT d.org_uid, p.entity_id,
+        """WITH first_award AS (
+               SELECT d.org_uid, p.entity_id, MIN(d.issue_date) AS first
+               FROM parties p JOIN decisions d ON d.ada=p.ada WHERE p.role='award'
+               GROUP BY d.org_uid, p.entity_id)
+           SELECT f.org_uid, f.entity_id, f.first,
                   SUM(CASE WHEN p.role='award' THEN COALESCE(p.amount,0) END) AS awarded,
-                  SUM(CASE WHEN p.role='payment' THEN COALESCE(p.amount,0) END) AS paid,
-                  GROUP_CONCAT(CASE WHEN p.role='payment' THEN d.ada END) AS adas
-           FROM parties p JOIN decisions d ON d.ada=p.ada
-           GROUP BY d.org_uid, p.entity_id"""
+                  SUM(CASE WHEN p.role='payment' AND d.issue_date >= f.first THEN COALESCE(p.amount,0) END) AS paid,
+                  GROUP_CONCAT(CASE WHEN p.role='payment' AND d.issue_date >= f.first THEN d.ada END) AS adas
+           FROM first_award f
+           JOIN decisions d ON d.org_uid=f.org_uid
+           JOIN parties p ON p.ada=d.ada AND p.entity_id=f.entity_id
+           GROUP BY f.org_uid, f.entity_id"""
     ).fetchall()
     flags = []
     for r in rows:
         awarded, paid = r["awarded"] or 0, r["paid"] or 0
         if awarded > 0 and paid > awarded * cfg.payment_overrun_ratio:
-            flags.append(Flag("payments_exceed_awards", "medium",
-                              f"paid {paid:,.0f} vs awarded {awarded:,.0f} ({paid/awarded:.1f}x) "
-                              "within the fetched period", org_uid=r["org_uid"], entity_id=r["entity_id"],
+            start, first = _d(coverage.get(r["org_uid"])), _d(r["first"])
+            enough = bool(start and first and (first - start).days >= 365 * cfg.history_years)
+            flags.append(Flag("payments_exceed_awards", "medium" if enough else "low",
+                              f"paid {paid:,.0f} after {r['first']} vs awarded {awarded:,.0f} ({paid/awarded:.1f}x)"
+                              + ("" if enough else "; fetch earlier years to rule out older contracts"),
+                              org_uid=r["org_uid"], entity_id=r["entity_id"],
                               amount=round(paid - awarded, 2), adas=(r["adas"] or "").split(",")[:50]))
     return flags
 
