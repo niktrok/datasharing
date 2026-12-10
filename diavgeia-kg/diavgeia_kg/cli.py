@@ -274,6 +274,44 @@ def cmd_viz(args, conn):
     print(f"wrote {p} ({len(data['nodes'])} nodes, {len(data['edges'])} edges)")
 
 
+def cmd_graphdb(args, conn):
+    import os
+    from . import graphdb
+    g = graphdb.collect(conn, flags=redflags.run(conn), with_cpv=not args.no_cpv)
+    if args.backend == "ladybug":
+        counts = graphdb.to_ladybug(g, args.path)
+        where = args.path
+    else:
+        password = args.password or os.environ.get("NEO4J_PASSWORD")
+        if not password:
+            sys.exit("give --password or set NEO4J_PASSWORD")
+        counts = graphdb.to_neo4j(g, args.uri, args.user, password, database=args.database, wipe=args.wipe)
+        where = args.uri
+        style = graphdb.write_neo4j_style(Path(args.style))
+        print(f"Neo4j Browser style: run `:style` and drop {style} on it")
+    emit(args, counts)
+    print(f"loaded into {args.backend} at {where}")
+
+
+def cmd_cypher(args, conn):
+    from . import graphdb, viz
+    params = json.loads(args.params) if args.params else None
+    res = graphdb.ladybug_query(args.path, args.query, params)
+    if args.viz:
+        data = graphdb.result_to_viz(res)
+        p = viz.write_html(data, Path(args.viz), args.title or "Cypher query result", args.query[:200])
+        print(f"wrote {p} ({len(data['nodes'])} nodes, {len(data['edges'])} edges)")
+        return
+    cols = res.get_column_names()
+    rows = []
+    while res.has_next():
+        rows.append({c: (v if not isinstance(v, dict) else {k: x for k, x in v.items() if not k.startswith("_")})
+                     for c, v in zip(cols, res.get_next())})
+        if len(rows) >= args.limit:
+            break
+    emit(args, rows)
+
+
 def cmd_sql(args, conn):
     emit(args, analytics._rows(conn.execute(args.query)))
 
@@ -416,6 +454,27 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--net-amounts", action="store_true")
     s.set_defaults(fn=cmd_viz)
 
+    s = sub.add_parser("graphdb", help="load the graph into LadybugDB (embedded) or Neo4j")
+    s.add_argument("backend", choices=["ladybug", "neo4j"])
+    s.add_argument("--path", default="data/graph.lbug", help="LadybugDB database file")
+    s.add_argument("--uri", default="bolt://localhost:7687")
+    s.add_argument("--user", default="neo4j")
+    s.add_argument("--password", help="or set NEO4J_PASSWORD")
+    s.add_argument("--database", help="Neo4j database name")
+    s.add_argument("--wipe", action="store_true", help="Neo4j: delete everything first")
+    s.add_argument("--style", default="exports/neo4j-style.grass")
+    s.add_argument("--no-cpv", action="store_true")
+    s.set_defaults(fn=cmd_graphdb)
+
+    s = sub.add_parser("cypher", help="run Cypher on the LadybugDB graph (optionally draw it)")
+    s.add_argument("query")
+    s.add_argument("--path", default="data/graph.lbug")
+    s.add_argument("--params", help="JSON object of query parameters")
+    s.add_argument("--viz", help="write the returned nodes/relationships as an interactive page")
+    s.add_argument("--title")
+    s.add_argument("--limit", type=int, default=200)
+    s.set_defaults(fn=cmd_cypher)
+
     s = sub.add_parser("sql", help="run a read-only SQL query")
     s.add_argument("query")
     s.set_defaults(fn=cmd_sql)
@@ -439,6 +498,8 @@ def main(argv: list[str] | None = None) -> None:
         pass
     except sqlite3.Error as exc:
         sys.exit(f"database error: {exc}")
+    except RuntimeError as exc:  # LadybugDB raises RuntimeError for query errors
+        sys.exit(f"query error: {str(exc).strip()}")
     finally:
         conn.close()
 

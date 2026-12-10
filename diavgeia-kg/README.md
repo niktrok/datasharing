@@ -78,6 +78,54 @@ Relationships: `ISSUED`, `ISSUED_BY_UNIT`, `SIGNED`, `WORKS_AT`, `PART_OF`,
 The network analytics run on a projection of this: a weighted bipartite
 **body ↔ contractor** graph (edge = total amount and number of decisions).
 
+## Graph databases: LadybugDB and Neo4j
+
+The SQLite tables can be loaded into a labelled property graph database with
+one shared schema:
+
+```
+(:Body)-[:ISSUED]->(:Decision)-[:AWARDED_TO|PAID_TO|COMMITTED_TO|APPROVED_FOR]->(:Contractor)
+(:Official)-[:SIGNED]->(:Decision)      (:Official)-[:WORKS_AT]->(:Body)
+(:Body)-[:CONTRACTED {awarded, paid, n_awards, n_payments}]->(:Contractor)   # aggregate shortcut
+(:Decision)-[:HAS_CPV]->(:Cpv)          (:Decision)-[:RELATES_TO]->(:Decision)
+(:RedFlag)-[:CONCERNS]->(:Body|:Contractor|:Official)   (:RedFlag)-[:EVIDENCE]->(:Decision)
+(:Contractor)-[:POSSIBLE_SAME_AS]->(:Contractor)         (:Contractor)-[:NAME_MATCHES_OFFICIAL]->(:Official)
+```
+
+**LadybugDB** (embedded, no server; the maintained fork of Kùzu):
+
+```bash
+pip install -e '.[ladybug]'
+dkg build && dkg graphdb ladybug --path data/graph.lbug      # rebuilds from scratch, ~1 s per 10k decisions
+
+dkg cypher "MATCH (b:Body)-[c:CONTRACTED]->(k:Contractor) WHERE c.awarded > 0
+            WITH k, count(b) AS bodies, sum(c.awarded) AS awarded WHERE bodies >= 3
+            RETURN k.name, bodies, round(awarded, 0) ORDER BY awarded DESC"
+
+# draw any query that returns nodes and relationships
+dkg cypher "MATCH (f:RedFlag)-[r:CONCERNS]->(x), (f)-[e:EVIDENCE]->(d:Decision)
+            WHERE f.severity = 'high' RETURN f, r, x, e, d" --viz exports/flags.html
+```
+
+The database is an ordinary LadybugDB file, so you can also open it from
+Python (`real_ladybug`), or with any Kùzu-compatible tool.
+
+**Neo4j** (server; best tooling for visual exploration: Browser, Bloom, NeoDash):
+
+```bash
+pip install -e '.[neo4j]'
+docker run -d -p 7474:7474 -p 7687:7687 -e NEO4J_AUTH=neo4j/your-password neo4j:5-community
+NEO4J_PASSWORD=your-password dkg graphdb neo4j --uri bolt://localhost:7687 --wipe
+```
+
+Then open http://localhost:7474, run `:style` and drop
+`exports/neo4j-style.grass` on it, so that the colours match `dkg viz`.
+Loading uses idempotent `MERGE`, so re-running it updates the database in
+place. The Neo4j loader has not been tested against a live server yet.
+
+Cypher dialects differ slightly. LadybugDB needs `round(x, 0)` with an
+explicit precision, and words like `on` are reserved.
+
 ## Visualising
 
 ```bash

@@ -124,7 +124,7 @@ _TEMPLATE = r"""<!DOCTYPE html>
 <title>__TITLE__</title>
 <style>
 .viz-root{color-scheme:light;--surface-1:#ffffff;--page:#f9f9f9;--text-primary:#191919;--text-secondary:#666666;
- --grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.10);--edge:rgba(25,25,25,.16);--edge-hi:rgba(25,25,25,.55);
+ --grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.10);--edge:rgba(25,25,25,.2);--edge-hi:rgba(25,25,25,.55);
  --s-org:#257de0;--s-company:#f47230;--s-person:#00b894;--s-other:#9c9c9c;--critical:#dc3c3d;--serious:#f18a59}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#191919;--page:#0b0b0b;
  --text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);
@@ -182,7 +182,7 @@ button{background:var(--surface-1);color:var(--text-primary);border:1px solid va
   <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--s-company)"/></svg>Company</span>
   <span><svg width="12" height="12"><path d="M6 1 L11 11 L1 11 Z" fill="var(--s-person)"/></svg>Individual</span>
   <span><svg width="12" height="12"><path d="M6 1 L11 6 L6 11 L1 6 Z" fill="var(--s-other)"/></svg>Official</span>
-  <span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="var(--s-other)"/></svg>Payroll / other</span>
+  <span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="var(--s-other)"/></svg>Payroll / decision / other</span>
   <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="var(--critical)" stroke-width="2"/></svg>⚑ Red flag</span>
  </div>
 </div>
@@ -213,7 +213,8 @@ function color(n){ return n.type === 'org' ? css('--s-org') : n.type === 'signer
   : n.kind === 'company' ? css('--s-company') : n.kind === 'person' ? css('--s-person') : css('--s-other'); }
 
 function relOk(e){ if (e.rel === 'signed' || e.rel === 'works_at') return st.signers;
-  return st.rel === 'both' || e.rel === st.rel; }
+  if (e.rel === 'award' || e.rel === 'payment') return st.rel === 'both' || e.rel === st.rel;
+  return true; }
 function filter(){
   const minV = st.min ? Math.pow(10, st.min + 2) : 0;   // slider 0..6 -> €100..€100M
   const live = new Set();
@@ -247,12 +248,12 @@ function draw(){
   const foc = focusSet(), q = st.q;
   const edgeC = css('--edge'), edgeHi = css('--edge-hi');
   const cur = st.sel || st.hover;
-  const isHi = e => foc && (e.s === cur || e.t === cur);
+  const isHi = e => !!foc && (e.s === cur || e.t === cur);
   for (const pass of [false, true]){
     for (const e of visEdges){ if (isHi(e) !== pass) continue; const a = N.get(e.s), b = N.get(e.t);
       ctx.globalAlpha = foc && !pass ? 0.18 : 1;
       ctx.strokeStyle = pass ? edgeHi : edgeC;
-      ctx.lineWidth = Math.max(0.6, Math.min(5, Math.log10(1+e.amount)-2.5)) * (pass ? 1.3 : 1);
+      ctx.lineWidth = Math.max(DATA.mode === 'query' ? 1 : 0.6, Math.min(5, Math.log10(1+e.amount)-2.5)) * (pass ? 1.3 : 1);
       ctx.setLineDash(e.rel === 'payment' ? [4,3] : e.rel === 'signed' || e.rel === 'works_at' ? [1,3] : []);
       ctx.beginPath(); ctx.moveTo(sx(a), sy(a)); ctx.lineTo(sx(b), sy(b)); ctx.stroke(); } }
   ctx.setLineDash([]); ctx.globalAlpha = 1;
@@ -288,7 +289,8 @@ function hit(mx, my){ let best = null, bd = 1e9;
   for (const n of visible){ const d = Math.hypot(sx(n)-mx, sy(n)-my); const r = Math.max(radius(n)+4, 8); if (d < r && d < bd){ bd = d; best = n; } }
   return best; }
 
-function kindName(n){ return n.type==='org'?'Public body':n.type==='signer'?'Official':
+function kindName(n){ if (n.graph_label && n.type==='other') return n.graph_label;
+  return n.type==='org'?'Public body':n.type==='signer'?'Official':
   ({company:'Company',person:'Individual',group:'Payroll / group',unknown:'Unclassified'})[n.kind]||n.kind; }
 function showTip(n, mx, my){
   if (!n){ tip.style.display='none'; return; }
@@ -356,6 +358,7 @@ $('q').oninput = e => { st.q = norm(e.target.value.trim()); draw();
 $('reset').onclick = () => { st.sel = null; fit(); renderTable(); draw(); };
 window.addEventListener('resize', resize);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+if (DATA.mode === 'query'){ st.signers = true; st.rel = 'both'; $('signers').checked = true; $('rel').value = 'both'; }
 filter(); resize(); fit(); draw();
 </script></body></html>
 """

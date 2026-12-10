@@ -196,3 +196,37 @@ def test_viz_data_and_page(conn, tmp_path):
     assert any(f["flag"] == "split_purchase" for f in flagged["flags"])
     page = viz.write_html(data, tmp_path / "n.html", "t", "s").read_text(encoding="utf-8")
     assert "__DATA__" not in page and "<script src" not in page
+
+
+def test_ladybug_roundtrip_and_query_viz(conn, tmp_path):
+    pytest.importorskip("real_ladybug")
+    from diavgeia_kg import graphdb, viz
+    counts = graphdb.to_ladybug(graphdb.collect(conn), tmp_path / "g.lbug")
+    assert counts["(:Contractor)"] == 9 and counts["[:CONTRACTED]"] > 0
+    res = graphdb.ladybug_query(tmp_path / "g.lbug",
+        "MATCH (b:Body)-[c:CONTRACTED]->(k:Contractor {afm: $afm}) RETURN b.name, c.awarded", {"afm": "000010017"})
+    rows = []
+    while res.has_next():
+        rows.append(res.get_next())
+    assert len(rows) == 2
+    # flags only attach to what they CONCERN, not to evidence decisions
+    res = graphdb.ladybug_query(tmp_path / "g.lbug",
+        "MATCH (f:RedFlag {flag:'split_purchase'})-[r:CONCERNS]->(x), (f)-[e:EVIDENCE]->(d:Decision) RETURN f, r, x, e, d")
+    data = graphdb.result_to_viz(res)
+    flagged = {n["id"] for n in data["nodes"] if n["flags"]}
+    assert "afm:000010017" in flagged and not any(i.startswith("dec:") for i in flagged)
+    page = viz.write_html(data, tmp_path / "q.html", "t", "s").read_text(encoding="utf-8")
+    assert '"mode":"query"' in page
+
+
+def test_ladybug_csv_quotes_late_in_file(tmp_path):
+    # LadybugDB sniffs the CSV dialect from early rows; quotes appearing only
+    # later in a file must still load (regression for a real-data failure).
+    pytest.importorskip("real_ladybug")
+    from diavgeia_kg import graphdb
+    g = graphdb.GraphRows()
+    g.nodes["Contractor"] = [{"id": f"afm:{i}", "name": "plain"} for i in range(1500)]
+    g.nodes["Contractor"].append({"id": "afm:x", "name": 'Α.Ο. "ΦΙΛΟΚΤΗΤΗΣ", ΜΟΣΧΟΣ,,ΑΘΑΝΑΣΙΟΣ'})
+    graphdb.to_ladybug(g, tmp_path / "q.lbug")
+    res = graphdb.ladybug_query(tmp_path / "q.lbug", "MATCH (c:Contractor {id:'afm:x'}) RETURN c.name")
+    assert res.get_next()[0] == 'Α.Ο. "ΦΙΛΟΚΤΗΤΗΣ", ΜΟΣΧΟΣ,,ΑΘΑΝΑΣΙΟΣ'
