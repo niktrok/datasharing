@@ -54,6 +54,49 @@ windows are skipped next time (use `--refetch` to override). Corrections
 keep the same ΑΔΑ in Diavgeia, so only the newest version of each decision
 is stored.
 
+## The graph model
+
+It is a **property graph**: typed nodes and typed, directed relationships,
+each carrying attributes. It is held **in memory with NetworkX**
+(`MultiDiGraph`) and rebuilt from SQLite on demand. There is no graph
+database server. `dkg export --format neo4j` writes import CSVs if you
+want one later.
+
+| node | id | attributes |
+|---|---|---|
+| public body | `org:<uid>` | label, category, supervisor |
+| unit | `unit:<uid>` | label |
+| official (signer) | `signer:<uid>` | name |
+| decision | `dec:<ΑΔΑ>` | type, role, date, amount, direct?, url |
+| contractor | `afm:<ΑΦΜ>` / `vat:<CC><id>` / `name:<hash>` | canonical name, kind (company / person / group) |
+| CPV category | `cpv:<code>` | |
+
+Relationships: `ISSUED`, `ISSUED_BY_UNIT`, `SIGNED`, `WORKS_AT`, `PART_OF`,
+`SUPERVISED_BY`, `AWARDED_TO`, `PAID_TO`, `COMMITTED_TO`, `APPROVED_FOR`,
+`HAS_CPV`, `RELATES_TO`, and `POSSIBLE_SAME_AS` (unconfirmed, only when asked).
+
+The network analytics run on a projection of this: a weighted bipartite
+**body ↔ contractor** graph (edge = total amount and number of decisions).
+
+## Visualising
+
+```bash
+dkg viz --out exports/network.html            # every body in the database
+dkg viz --org 6003 --min-amount 5000          # one body, suppliers above €5k
+```
+
+This writes a single self-contained HTML file with no external scripts, so
+it works offline. It shows bodies, suppliers and (optionally) the officials
+who signed the awards. The layout is force-directed and computed in Python.
+Node size is the total amount, and red rings mark medium/high red flags.
+You can switch between awards, payments or both, search by name or ΑΦΜ,
+show flagged nodes only, and set a minimum amount. Clicking a node opens its
+details, flags and links to the source decisions. The side panel is a
+ranked table of the same data.
+
+For very large graphs use `dkg export --format gexf` and open it in
+[Gephi](https://gephi.org).
+
 ## Querying
 
 | command | what it does |

@@ -260,6 +260,20 @@ def cmd_export(args, conn):
     print(f"wrote {p} ({g.number_of_nodes()} nodes, {g.number_of_edges()} edges)")
 
 
+def cmd_viz(args, conn):
+    from . import viz
+    orgs = [o.removeprefix("org:") for o in args.org] if args.org else None
+    data = viz.build_data(conn, orgs=orgs, include_signers=not args.no_signers,
+                          min_amount=args.min_amount, flags=redflags.run(conn, _cfg(args)))
+    years = conn.execute("SELECT MIN(issue_date), MAX(issue_date) FROM decisions").fetchone()
+    n_orgs = sum(1 for n in data["nodes"] if n["type"] == "org")
+    title = args.title or "Public bodies and their suppliers"
+    sub = (f"{n_orgs} public bodies · {len(data['nodes']) - n_orgs} suppliers and officials · "
+           f"decisions {years[0]} to {years[1]} · source: Diavgeia OpenData")
+    p = viz.write_html(data, Path(args.out), title, sub)
+    print(f"wrote {p} ({len(data['nodes'])} nodes, {len(data['edges'])} edges)")
+
+
 def cmd_sql(args, conn):
     emit(args, analytics._rows(conn.execute(args.query)))
 
@@ -391,6 +405,16 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--with-candidates", action="store_true")
     s.add_argument("--contracts-only", action="store_true", help="only body<->contractor aggregate edges")
     s.set_defaults(fn=cmd_export)
+
+    s = sub.add_parser("viz", help="interactive network page (self-contained HTML)")
+    s.add_argument("--out", default="exports/network.html")
+    s.add_argument("--org", action="append", help="limit to these bodies")
+    s.add_argument("--min-amount", type=float, default=0.0, help="hide suppliers below this total")
+    s.add_argument("--no-signers", action="store_true", help="leave out officials")
+    s.add_argument("--title")
+    s.add_argument("--threshold", type=float, help="direct-award threshold excl. VAT")
+    s.add_argument("--net-amounts", action="store_true")
+    s.set_defaults(fn=cmd_viz)
 
     s = sub.add_parser("sql", help="run a read-only SQL query")
     s.add_argument("query")

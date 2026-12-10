@@ -183,3 +183,16 @@ def test_short_ada_and_kataκyrosi():
 
 def test_payroll_group_not_a_person():
     assert classify_name("ΔΟΚΙΜΟΣ ΓΕΩΡΓΙΟΣ & Λοιποί Μόνιμοι Υπάλληλοι") == "group"
+
+
+def test_viz_data_and_page(conn, tmp_path):
+    from diavgeia_kg import viz
+    data = viz.build_data(conn)
+    ids = {n["id"] for n in data["nodes"]}
+    assert {"org:99990001", "afm:000010017", "signer:S1"} <= ids
+    assert all("x" in n and "y" in n for n in data["nodes"])
+    assert all(e["s"] in ids and e["t"] in ids for e in data["edges"])
+    flagged = next(n for n in data["nodes"] if n["id"] == "afm:000010017")
+    assert any(f["flag"] == "split_purchase" for f in flagged["flags"])
+    page = viz.write_html(data, tmp_path / "n.html", "t", "s").read_text(encoding="utf-8")
+    assert "__DATA__" not in page and "<script src" not in page
